@@ -17,4 +17,6 @@ app.get("/",(req,res)=>{
     res.send("API working");
 })
 
-app.listen(port);
+app.listen(port, ()=>{
+    console.log(`Server Started on http://localhost:${port}`)
+})
