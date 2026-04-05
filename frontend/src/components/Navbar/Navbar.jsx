@@ -3,14 +3,22 @@ import React,{useContext, useState} from 'react'
 import './Navbar.css'
 import { assets } from '../../assets/admin_assets/assets'
 import { assets1 } from '../../assets/frontend_assets/assets'
-import {Link} from 'react-router-dom'
+import {Link, useNavigate} from 'react-router-dom'
 import { StoreContext } from '../../context/StoreContext'
 const Navbar = ({setShowLogin}) => {
 
 
   const[menu,setMenu]=useState("home");
 
-  const {getTotalCartAmount} = useContext(StoreContext);
+  const {getTotalCartAmount,token,setToken} = useContext(StoreContext);
+
+  const navigate = useNavigate();
+
+  const logout = ()=>{
+    localStorage.removeItem("token");
+    setToken("");
+    navigate("/");
+  }
 
 
   return (
@@ -33,7 +41,17 @@ const Navbar = ({setShowLogin}) => {
           </div>
 
         </div>
-        <button onClick={()=>setShowLogin(true)}>Sign-In</button>
+        {!token?<button onClick={()=>setShowLogin(true)}>Sign-In</button>:
+          <div className='navbar-profile'>
+            <img src = {assets1.profile_icon}></img>
+            <ul className="nav-profile-dropdown">
+              <li><img src={assets1.bag_icon} alt="" ></img><p>Orders</p></li>
+              <hr />
+              <li onClick={logout}><img src={assets1.logout_icon} alt=""></img><p>Logout</p></li>
+            </ul>
+            </div>
+        }
+        
       </div>
     </div>
   )
