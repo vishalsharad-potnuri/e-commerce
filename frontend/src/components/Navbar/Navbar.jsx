@@ -45,7 +45,7 @@ const Navbar = ({setShowLogin}) => {
           <div className='navbar-profile'>
             <img src = {assets1.profile_icon}></img>
             <ul className="nav-profile-dropdown">
-              <li><img src={assets1.bag_icon} alt="" ></img><p>Orders</p></li>
+              <li onClick={()=>navigate('/myorders')}><img src={assets1.bag_icon} alt="" ></img><p>Orders</p></li>
               <hr />
               <li onClick={logout}><img src={assets1.logout_icon} alt=""></img><p>Logout</p></li>
             </ul>

@@ -1,14 +1,22 @@
-import jwt from "jsonwebtoken"
+import jwt from "jsonwebtoken";
 
-const authMiddleware = async (req,res,next)=>{
-    const {token} = req.header;
+const authMiddleware = async (req,res,next) => {
+    const token = req.headers.token;
+
     if(!token){
-        return res.json({success:false,message:"Not authorized login again"});
+        return res.json({success:false,message:"Not authorized, login again"});
     }
-    try{
-        const token_decode = jwt.verify(token,process.env.JWT_SECRET);
-    }catch(error){
 
+    try{
+        const token_decode = jwt.verify(token, process.env.JWT_SECRET);
+
+        req.userId = token_decode.id;   // attach userId safely
+
+        next();
+    }
+    catch(error){
+        console.log(error);
+        res.json({success:false,message:"Error"});
     }
 }
 

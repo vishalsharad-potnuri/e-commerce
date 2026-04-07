@@ -5,6 +5,7 @@ import foodRoute from "./routes/foodRoute.js"
 import userRouter from "./routes/userRouter.js"
 import 'dotenv/config'
 import  cartRouter  from "./routes/carRoute.js"
+import orderRouter from "./routes/orderRoute.js"
 
 const app = express()
 const port = 4000
@@ -18,6 +19,7 @@ connectdb();
 app.use("/api/food",foodRoute);
 app.use("/api/user",userRouter);
 app.use("/api/cart",cartRouter);
+app.use("/api/order", orderRouter)
 
 app.get("/",(req,res)=>{
     res.send("API working");
